@@ -1,0 +1,101 @@
+/* Local a11y + fold-cover overrides on mirrored face */
+
+/* Kill upstream Ledger/Trezor promo (SSR + client) */
+.promo,
+aside.promo,
+.promo-ad {
+  display: none !important;
+}
+
+.chain-toggle button.selected b {
+  opacity: 1;
+  color: #fff;
+}
+.bar[role="img"] {
+  display: block;
+}
+
+/* Fold cover ~280px — prevent horizontal trap (upstream body min-width:320px) */
+@media (max-width: 320px) {
+  html,
+  body {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+    overflow-x: clip !important;
+  }
+  html,
+  body,
+  #root,
+  .app-shell {
+    max-width: 100vw;
+    overflow-x: clip;
+  }
+  .app-shell {
+    padding-left: 10px;
+    padding-right: 10px;
+    box-sizing: border-box;
+  }
+  .topbar {
+    flex-wrap: wrap;
+    height: auto;
+    gap: 8px;
+    padding: 10px 0;
+  }
+  .wordmark {
+    font-size: 14px;
+  }
+  nav {
+    flex: 1 0 100%;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .mode-switch {
+    margin-left: 0;
+  }
+  .status-dot {
+    display: none;
+  }
+  .intro {
+    display: block;
+    padding: 24px 0;
+  }
+  .market {
+    width: 100%;
+    margin-top: 20px;
+  }
+  .market-strip {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .market-strip > span {
+    padding-left: 6px;
+    min-width: 0;
+  }
+  .market-strip strong {
+    font-size: 11px;
+    overflow-wrap: anywhere;
+  }
+  .two-up {
+    grid-template-columns: 1fr;
+  }
+  .workspace,
+  .prose {
+    display: block;
+  }
+  .control-panel,
+  .results-panel,
+  .prose-aside,
+  .prose-body {
+    padding-left: 0;
+    padding-right: 0;
+    border-right: 0;
+  }
+  input,
+  select {
+    font-size: 18px;
+  }
+  .promo {
+    display: none;
+  }
+}

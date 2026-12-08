@@ -1,0 +1,1 @@
+var e=`https://shop.ledger.com/pages/ledger-nano-s-plus/?r=819a349b4c87`,t=`PENDING`;function n(e){return e.startsWith(`https://`)}var r=[];function i(e){return Number.isFinite(e)&&e>=250}function a(){let e=r.map(e=>e.name);return e.length===0?`nobody`:e.length===1?e[0]:`${e.slice(0,-1).join(`, `)} and ${e.at(-1)}`}export{i,r as n,e as r,a as t};

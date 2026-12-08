@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="63px" height="45px" viewBox="0 0 63 45" version="1.1">
+    <defs>
+        <linearGradient x1="50%" y1="0%" x2="50%" y2="100%" id="linearGradient-1">
+            <stop stop-color="#FFFFFF" offset="0%"/>
+            <stop stop-color="#F0F0F0" offset="100%"/>
+        </linearGradient>
+        <linearGradient x1="50%" y1="0%" x2="50%" y2="100%" id="linearGradient-2">
+            <stop stop-color="#F1361D" offset="0%"/>
+            <stop stop-color="#DF2910" offset="100%"/>
+        </linearGradient>
+        <linearGradient x1="37.0590477%" y1="1.70370869%" x2="62.9409523%" y2="98.2962913%" id="linearGradient-3">
+            <stop stop-color="#FFDC42" offset="0%"/>
+            <stop stop-color="#FDD217" offset="100%"/>
+        </linearGradient>
+        <linearGradient x1="50%" y1="0%" x2="50%" y2="100%" id="linearGradient-4">
+            <stop stop-color="#FFDC42" offset="0%"/>
+            <stop stop-color="#FDD217" offset="100%"/>
+        </linearGradient>
+    </defs>
+    <g id="Symbols" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="CN">
+            <rect id="FlagBackground" fill="url(#linearGradient-1)" x="0" y="0" width="63" height="45"/>
+            <rect id="Mask" fill="url(#linearGradient-2)" x="0" y="0" width="63" height="45"/>
+            <path d="M30.3882285,13.44888873 L28.5,14.5980762 L28.55111127,12.38822856 L27.4019238,10.5 L29.61177144,10.55111127 L31.5,9.4019238 L31.4488887,11.61177144 L32.5980762,13.5 L30.3882285,13.44888873 Z M24.84244329,7.34819106 L22.66344426,6.97670445 L24.15180894,5.34244329 L24.52329555,3.16344426 L26.15755671,4.65180894 L28.33655574,5.02329555 L26.84819106,6.65755671 L26.47670445,8.83655574 L24.84244329,7.34819106 Z M25.93855755,26.93445714 L24.09158532,28.14884277 L24.06554286,25.93855755 L22.85115723,24.09158532 L25.06144245,24.06554286 L26.90841468,22.85115723 L26.93445714,25.06144245 L28.14884277,26.90841468 L25.93855755,26.93445714 Z M29.73952773,20.97721164 L27.54254388,21.22072932 L28.52278836,19.23952773 L28.27927068,17.04254388 L30.2604723,18.02278836 L32.457456,17.77927068 L31.4772117,19.76047227 L31.7207292,21.95745612 L29.73952773,20.97721164 Z" id="Star-2" fill="url(#linearGradient-3)"/>
+            <polygon id="Star-8" fill="url(#linearGradient-4)" points="15 18.51000015 9.70993272 22.28115294 11.66179149 16.0846497 6.44049135 12.21884706 12.93687369 12.16035024 15 6 17.06312631 12.16035024 23.55950865 12.21884706 18.33820851 16.0846497 20.29006728 22.28115294"/>
+        </g>
+    </g>
+</svg>

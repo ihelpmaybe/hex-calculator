@@ -1,0 +1,8 @@
+# hex calculator — https://ihelpmaybe.github.io/hex-calculator/
+# Independent unofficial face. Not affiliated with HexCalc.
+
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://ihelpmaybe.github.io/hex-calculator/sitemap.xml

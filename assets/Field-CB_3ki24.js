@@ -1,0 +1,1 @@
+import{a as e}from"./App-cHNsDcTL.js";var t=e();function n({label:e,hint:n,note:r,noteId:i,children:a}){return(0,t.jsxs)(`label`,{children:[e,n!==void 0&&(0,t.jsx)(`span`,{children:n}),a,r!==void 0&&(0,t.jsx)(`em`,{className:`field-note`,id:i,role:`alert`,children:r})]})}export{n as t};

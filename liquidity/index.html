@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <style>html,body{background:#111416;color:#f1ede3;margin:0}</style>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How to Buy and Sell HEX | hex calculator</title>
+    <meta name="description" content="How buying and selling HEX actually works, and how much market there is to trade against. Live pool depth and volume on both chains, so you can size a position against what it can absorb." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://ihelpmaybe.github.io/hex-calculator/liquidity/" />
+    <meta name="theme-color" content="#111416" />
+    
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="hex calculator" />
+    <meta property="og:url" content="https://ihelpmaybe.github.io/hex-calculator/liquidity/" />
+    <meta property="og:title" content="How to Buy and Sell HEX" />
+    <meta property="og:description" content="How buying and selling HEX works, and how much market there is to trade against. Live pool depth on both chains." />
+    <meta property="og:image" content="https://ihelpmaybe.github.io/hex-calculator/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="hex calculator — HEX mining estimates" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="How to Buy and Sell HEX" />
+    <meta name="twitter:description" content="How buying and selling HEX works, sized against live pool depth." />
+    <meta name="twitter:image" content="https://ihelpmaybe.github.io/hex-calculator/og-image.png" />
+
+    <!-- Google Analytics, injected by vite.config.ts for production builds only, and
+         guarded by hostname so a build served anywhere else stays silent. The measurement
+         ID lives there; it is described in src/Privacy.tsx. -->
+    
+
+    <script>
+      // Applies the saved theme before the page paints, so a light-mode visitor never sees
+      // a flash of dark. Must stay identical to the copy in the root index.html, and must
+      // use the same key as src/mode.ts.
+      try {
+        var savedMode = localStorage.getItem('hexcalc-mode')
+      } catch (error) {
+        savedMode = null
+      }
+      document.documentElement.classList.add(savedMode === 'light' ? 'mode-light' : 'mode-dark')
+    </script>
+
+    <!-- Picks which advertiser's banner shows, before paint. Injected by vite.config.ts. -->
+    <script>
+</script>
+        <script type="module" src="/rpc-boot.js"></script>
+    <script type="module" src="/rpc-panel.js"></script>
+    <script type="module" src="/source-pref.js"></script>
+<script type="module" crossorigin src="/assets/liquidity-D8JD-KGm.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/App-cHNsDcTL.js">
+    <link rel="modulepreload" crossorigin href="/assets/Field-CB_3ki24.js">
+    <link rel="modulepreload" crossorigin href="/assets/affiliate-bnBv7Q6t.js">
+    <link rel="modulepreload" crossorigin href="/assets/WalletBanner-BGb7_WVY.js">
+    <link rel="stylesheet" crossorigin href="/assets/App-Bwp2ILOu.css">
+      <link rel="stylesheet" href="/css/a11y-overrides.css" />
+</head>
+  <body>
+    <div id="root"><main class="app-shell contracts-page"><header class="topbar"><a class="wordmark" href="/">hex<span>calculator</span></a><nav aria-label="Primary navigation"><a href="/">Calculator</a><a href="/contracts/">Your contracts</a><a href="/stats/">Stats</a></nav><div class="mode-switch" role="group" aria-label="Color mode"><span>View</span><button type="button" class="" aria-pressed="false">Light</button><button type="button" class="selected" aria-pressed="true">Dark</button></div></header><section class="intro"><div><h1>HEX Liquidity</h1><p class="intro-copy">How a HEX trade actually works, and how much market there is to trade against. The second part matters more than most people expect, and almost nowhere says it.</p></div><div class="market"></div></section><section class="prose prose-wide"><div class="prose-body"><div class="stats-section"><h3>What you are trading against</h3><p>HEX trades on decentralised exchanges, where every buy and sell comes out of a pool of tokens other people have deposited. The size of those pools is the whole market. Read live from GeckoTerminal:</p><div class="market-strip liq-strip" aria-label="Market depth"><span><small>pHEX<!-- --> liquidity</small><strong>—</strong></span><span><small>eHEX<!-- --> liquidity</small><strong>—</strong></span><span><small>pHEX<!-- --> 24h volume</small><strong>—</strong></span><span><small>eHEX<!-- --> 24h volume</small><strong>—</strong></span></div><p class="stats-note">Totalled across the <!-- -->—<!-- --> largest pools on each chain. Three things this figure is not: it counts<!-- --> <strong>both sides</strong> of every pool, so the depth facing a seller is roughly half of it; reported volume includes bots and wash trading; and not all of it is a route to cash — the largest single pHEX pool is paired against another thinly traded token, which does not help anyone reach dollars.</p></div><div class="stats-section"><h3>Size your position against it</h3><p>Enter what your HEX is worth. The two figures below are arithmetic on the numbers above, not a prediction: what share of the entire market your position represents, and how many days of all trading it would take to absorb.</p><div class="liq-input"><label>Position value in USD<span>what your HEX is worth today</span><input type="text" inputMode="decimal" value="100000"/></label></div><div class="liq-results"><div class="liq-card"><h4>PulseChain</h4><p class="liq-metric"><b>—</b><span>of all <!-- -->pHEX<!-- --> liquidity</span></p><p class="liq-metric"><b>—</b><span>days of total trading volume</span></p></div><div class="liq-card"><h4>Ethereum</h4><p class="liq-metric"><b>—</b><span>of all <!-- -->eHEX<!-- --> liquidity</span></p><p class="liq-metric"><b>—</b><span>days of total trading volume</span></p></div></div><p>For scale, an address we used while testing the<!-- --> <a href="/contracts/">contracts page</a> held mining contracts worth around eight million dollars on Ethereum alone — several times the entire eHEX market. That position cannot be sold at anything close to the quoted price, and the calculator on this site will still happily project its maturity value. A projection is not an exit price.</p></div><div class="stats-section"><h3>The two chains are separate markets</h3><p>pHEX and eHEX are different tokens with different prices, different depth and no mechanism forcing them together. Nothing arbitrages one into the other; the only link is a bridge somebody has to choose to use.</p><p>If your contracts were opened before May 2023 you hold a position on both, and they are not interchangeable. The <a href="/stats/">stats page</a> shows where the chains diverged and how far apart they have drifted since.</p></div><div class="stats-section"><h3>How a swap works</h3><p>A decentralised exchange has no order book and no counterparty. You send tokens to a pool and it sends back the other side, at a price the pool&#x27;s own balance determines. The bigger your trade relative to the pool, the worse the price you get — that is slippage, and it is a property of the pool, not a fee anyone chooses.</p><p>Three things to understand before your first swap. <strong>Slippage tolerance</strong> <!-- -->is the worst price you will accept; set it too tight and the trade fails, too loose and you can be filled far below what you expected. <strong>Gas</strong> is paid in the chain&#x27;s own token — PLS on PulseChain, ETH on Ethereum — not in HEX, so you need some before you can trade at all. And on a public network your pending trade is <strong>visible before it executes</strong>, which on thin pairs invites being traded in front of.</p><p>This page does not tell you which exchange to use. Venues change, and a list here would be out of date without warning. What is worth checking about any of them is the same in every case: how much depth the specific pair holds, what it charges, and whether the contract you are approving is the one you think it is.</p></div><div class="stats-section"><h3>Getting there in the first place</h3><p>Both chains need their own gas token before anything can happen, and you cannot buy that gas with the HEX you are trying to trade. That is the step people trip over: arriving on a chain with tokens and no way to move them.</p><p>Moving value between chains means a bridge, and bridges are the single most attacked piece of infrastructure in this industry. They hold large balances and have been drained repeatedly. If you use one, the ordinary precautions apply with more force than usual: small test transaction first, check the address character by character, and understand that a bridged token is a claim on a contract rather than the original asset.</p></div><div class="stats-section"><h3>Selling a position the market cannot absorb</h3><p>If the figures above told you your position is a large share of all liquidity, the quoted price is not the price you will get. Selling into a thin pool moves it against you as you go, and the deeper you sell the worse each further token does.</p><p>There is no clever answer to this, only an honest one: the sale has to be spread out, over days or longer, and the total realised will be less than the screen says. That is worth knowing <em>before</em> a contract matures rather than after, because it changes what a maturity date is actually worth — and it is the reason a projection and an exit are different numbers.</p></div><div class="stats-section"><h3>After you buy</h3><p>HEX committed to a mining contract is locked for the term you chose, which makes the keys holding it a long-term responsibility rather than a short one. Anything you are not actively trading is safer off an exchange and on hardware you control — that is the one piece of advice on this page that has nothing to do with the market&#x27;s depth, and the only place this site earns anything.</p></div><p class="stats-note">Liquidity and volume come from GeckoTerminal, refreshed roughly every fifteen minutes and fetched by this site&#x27;s server rather than by your browser. Nothing on this page is a recommendation to buy or sell HEX, and none of it is financial advice.</p></div></section><footer><span>hex calculator · unofficial</span><span>Not financial advice. Future prices are unknowable.</span><span><a href="/liquidity/">Liquidity</a> <!-- -->·<!-- --> <a href="/community/">Community</a> <!-- -->·<!-- --> <a href="/#methodology">Methodology</a> <!-- -->·<!-- --> <a href="/#risk">Risk notes</a> <!-- -->·<!-- --> <a href="/privacy/">Privacy</a> <!-- -->·<!-- --> <a href="mailto:hello@ihelpmaybe.com">Contact</a></span></footer></main></div>
+  </body>
+</html>

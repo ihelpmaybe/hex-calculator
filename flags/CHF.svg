@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="63px" height="45px" viewBox="0 0 63 45" version="1.1">
+    <defs>
+        <linearGradient x1="50%" y1="0%" x2="50%" y2="100%" id="linearGradient-1">
+            <stop stop-color="#FFFFFF" offset="0%"/>
+            <stop stop-color="#F0F0F0" offset="100%"/>
+        </linearGradient>
+        <linearGradient x1="50%" y1="100%" x2="50%" y2="3.061617e-15%" id="linearGradient-2">
+            <stop stop-color="#FF0000" offset="0%"/>
+            <stop stop-color="#FF3131" offset="100%"/>
+        </linearGradient>
+    </defs>
+    <g id="Symbols" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="CH">
+            <rect id="FlagBackground" fill="url(#linearGradient-1)" x="0" y="0" width="63" height="45"/>
+            <rect id="Mask-Copy" fill="url(#linearGradient-2)" x="0" y="0" width="63" height="45"/>
+            <path d="M27,27 L18.76733493,27 C18.34354755,27 18,26.65817928 18,26.23266507 L18,18.76733493 C18,18.34354755 18.34182072,18 18.76733493,18 L27,18 L27,9.76733493 C27,9.34354755 27.34182072,9 27.76733493,9 L35.2326651,9 C35.6564523,9 36,9.34182072 36,9.76733493 L36,18 L44.2326651,18 C44.6564523,18 45,18.34182072 45,18.76733493 L45,26.23266507 C45,26.65645245 44.6581794,27 44.2326651,27 L36,27 L36,35.2326651 C36,35.6564523 35.6581794,36 35.2326651,36 L27.76733493,36 C27.34354755,36 27,35.6581794 27,35.2326651 L27,27 Z" id="Combined-Shape" fill="url(#linearGradient-1)"/>
+        </g>
+    </g>
+</svg>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <style>html,body{background:#111416;color:#f1ede3;margin:0}</style>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Your HEX Mining Contracts | hex calculator</title>
+    <meta name="description" content="See every HEX mining contract an address holds on PulseChain and Ethereum: what each has earned so far, what it is worth today, and when it matures. Read in your browser - no wallet connection, nothing stored." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://ihelpmaybe.github.io/hex-calculator/contracts/" />
+    <meta name="theme-color" content="#111416" />
+    
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="hex calculator" />
+    <meta property="og:url" content="https://ihelpmaybe.github.io/hex-calculator/contracts/" />
+    <meta property="og:title" content="Your HEX Mining Contracts" />
+    <meta property="og:description" content="Every mining contract an address holds: what it has earned, what it is worth today, and when it matures. No wallet connection, nothing stored." />
+    <meta property="og:image" content="https://ihelpmaybe.github.io/hex-calculator/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="hex calculator — HEX mining estimates" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Your HEX Mining Contracts" />
+    <meta name="twitter:description" content="Every mining contract an address holds: what it has earned, what it is worth today, and when it matures." />
+    <meta name="twitter:image" content="https://ihelpmaybe.github.io/hex-calculator/og-image.png" />
+
+    <!-- Google Analytics, injected by vite.config.ts for production builds only, and
+         guarded by hostname so a build served anywhere else stays silent. The measurement
+         ID lives there; it is described in src/Privacy.tsx. -->
+    
+
+    <script>
+      // Applies the saved theme before the page paints, so a light-mode visitor never sees
+      // a flash of dark. Must stay identical to the copy in the root index.html, and must
+      // use the same key as src/mode.ts.
+      try {
+        var savedMode = localStorage.getItem('hexcalc-mode')
+      } catch (error) {
+        savedMode = null
+      }
+      document.documentElement.classList.add(savedMode === 'light' ? 'mode-light' : 'mode-dark')
+    </script>
+
+    <!-- Picks which advertiser's banner shows, before paint. Injected by vite.config.ts. -->
+    <script>
+</script>
+        <script type="module" src="/rpc-boot.js"></script>
+    <script type="module" src="/rpc-panel.js"></script>
+    <script type="module" src="/source-pref.js"></script>
+<script type="module" crossorigin src="/assets/contracts-fLHvAjEM.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/App-cHNsDcTL.js">
+    <link rel="modulepreload" crossorigin href="/assets/MarketSources-CJq9XPvO.js">
+    <link rel="modulepreload" crossorigin href="/assets/affiliate-bnBv7Q6t.js">
+    <link rel="modulepreload" crossorigin href="/assets/WalletBanner-BGb7_WVY.js">
+    <link rel="modulepreload" crossorigin href="/assets/MarketPanel-HhfeDfUj.js">
+    <link rel="stylesheet" crossorigin href="/assets/App-Bwp2ILOu.css">
+      <link rel="stylesheet" href="/css/a11y-overrides.css" />
+</head>
+  <body>
+    <div id="root"><main class="app-shell contracts-page"><header class="topbar"><a class="wordmark" href="/">hex<span>calculator</span></a><nav aria-label="Primary navigation"><a href="/">Calculator</a><a class="active" href="/contracts/">Your contracts</a><a href="/stats/">Stats</a></nav><div class="mode-switch" role="group" aria-label="Color mode"><span>View</span><button type="button" class="" aria-pressed="false">Light</button><button type="button" class="selected" aria-pressed="true">Dark</button></div><span class="status-dot"><i></i> <!-- -->Loading market data</span></header><section class="intro"><div><h1>Your Mining Contracts</h1><p class="intro-copy">Paste an address to see every HEX mining contract it holds on both chains — what each has earned so far, what it is worth today, and when it matures, with the dates ready to add to your calendar.</p></div><div class="market"><div class="market-strip" aria-label="Market snapshot"><span><small><span class="ticker">pHEX</span> <!-- -->Price</small><strong>—</strong></span><span><small>T-Share Price</small><strong>—</strong></span><span><small><a class="info-term" href="/#term-tshare-rate">T-Share Rate</a></small><strong>—</strong></span><span><small>HEX Day</small><strong>—</strong></span></div><p class="market-updated">Market data: loading</p></div></section><section class="lookup" aria-labelledby="lookup-heading"><h2 id="lookup-heading" class="visually-hidden">Look up an address</h2><form><label class="lookup-field"><span>Wallet address</span><input type="text" inputMode="text" autoComplete="off" spellCheck="false" placeholder="0x…" aria-invalid="false" aria-describedby="lookup-note" value=""/></label><button type="submit" disabled="">Look up</button></form><p class="lookup-note" id="lookup-note">Read in your browser, not by this site. Your address is never sent to ihelpmaybe.github.io/hex-calculator and nothing is stored - close the tab and it is gone. It does go to a public node that reads the chain, which sees it alongside your IP address, the same as any block explorer. Use your own node below if you would rather it did not.</p><details class="lookup-advanced"><summary>Use a different node</summary><label class="lookup-field"><span>RPC endpoint</span><input type="url" autoComplete="off" spellCheck="false" placeholder="https://rpc.pulsechain.com" value=""/></label><p class="lookup-note">Replaces the default nodes for both chains, so whichever chain it does not serve will report that it could not be reached.</p></details></section><footer><span>hex calculator · unofficial</span><span>Not financial advice. Contract data is read from the chain.</span><span><a href="/liquidity/">Liquidity</a> <!-- -->·<!-- --> <a href="/community/">Community</a> <!-- -->·<!-- --> <a href="/#methodology">Methodology</a> <!-- -->·<!-- --> <a href="/#risk">Risk notes</a> <!-- -->·<!-- --> <a href="/privacy/">Privacy</a> <!-- -->·<!-- --> <a href="mailto:hello@ihelpmaybe.com">Contact</a></span></footer></main></div>
+  </body>
+</html>

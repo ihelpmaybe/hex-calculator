@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="63px" height="45px" viewBox="0 0 63 45" version="1.1">
+    <defs>
+        <linearGradient x1="50%" y1="0%" x2="50%" y2="100%" id="linearGradient-1">
+            <stop stop-color="#FFFFFF" offset="0%"/>
+            <stop stop-color="#F0F0F0" offset="100%"/>
+        </linearGradient>
+        <linearGradient x1="50%" y1="0%" x2="50%" y2="93.7672335%" id="linearGradient-2">
+            <stop stop-color="#FE3030" offset="0%"/>
+            <stop stop-color="#FF0000" offset="100%"/>
+        </linearGradient>
+        <linearGradient x1="50%" y1="0%" x2="50%" y2="100%" id="linearGradient-3">
+            <stop stop-color="#0909B6" offset="0%"/>
+            <stop stop-color="#000096" offset="100%"/>
+        </linearGradient>
+    </defs>
+    <g id="Symbols" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="TW">
+            <rect id="FlagBackground" fill="url(#linearGradient-1)" x="0" y="0" width="63" height="45"/>
+            <rect id="Rectangle-2" fill="url(#linearGradient-2)" x="0" y="0" width="63" height="45"/>
+            <polygon id="Rectangle-2" fill="url(#linearGradient-3)" points="0 24 33 24 33 0 0 0"/>
+            <polygon id="Star-27" fill="url(#linearGradient-1)" points="16.5 15.75 13.62987426 18.92909649 13.84834956 14.65165044 9.57090351 14.87012574 12.75 12 9.57090351 9.12987426 13.84834956 9.34834956 13.62987426 5.07090351 16.5 8.25 19.37012574 5.07090351 19.15165044 9.34834956 23.42909649 9.12987426 20.25 12 23.42909649 14.87012574 19.15165044 14.65165044 19.37012574 18.92909649"/>
+        </g>
+    </g>
+</svg>

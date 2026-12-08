@@ -1,0 +1,5 @@
+{
+  "pulsechain": ["http://YOUR-NODE:8545"],
+  "ethereum": [],
+  "_comment": "Copy to rpc.local.json (gitignored). Personal/LAN RPCs stay off git."
+}

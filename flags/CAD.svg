@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="63px" height="45px" viewBox="0 0 63 45" version="1.1">
+    <defs>
+        <linearGradient x1="50%" y1="0%" x2="50%" y2="100%" id="linearGradient-1">
+            <stop stop-color="#FFFFFF" offset="0%"/>
+            <stop stop-color="#F0F0F0" offset="100%"/>
+        </linearGradient>
+        <linearGradient x1="50%" y1="0%" x2="50%" y2="100%" id="linearGradient-2">
+            <stop stop-color="#FF3131" offset="0%"/>
+            <stop stop-color="#FF0000" offset="100%"/>
+        </linearGradient>
+    </defs>
+    <g id="Symbols" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="CA">
+            <rect id="FlagBackground" fill="url(#linearGradient-1)" x="0" y="0" width="63" height="45"/>
+            <rect id="Mask" fill="url(#linearGradient-2)" x="30" y="0" width="33" height="45"/>
+            <rect id="Rectangle-2" fill="url(#linearGradient-2)" x="0" y="0" width="21" height="45"/>
+            <rect id="Rectangle-2-Copy" fill="url(#linearGradient-1)" x="18" y="0" width="27" height="45"/>
+            <path d="M35.0225601,21.97743987 L36.9774399,20.02256013 C37.2645951,19.73540496 37.7424531,19.74245322 38.0415345,20.04153441 L39,21 L42,19.5 L40.5,22.5 L41.4584655,23.45846559 C41.765625,23.765625 41.7688863,24.23111385 41.4837927,24.51620721 L37.5,28.5 L33,28.5 L32.25,33 L30.75,33 L30,28.5 L25.5,28.5 L21.51620721,24.51620721 C21.24193953,24.24193953 21.24245322,23.75754678 21.54153441,23.45846559 L22.5,22.5 L21,19.5 L24,21 L24.95846559,20.04153441 C25.265625,19.734375 25.73395812,19.73395812 26.02256013,20.02256013 L27.97743987,21.97743987 C28.26459504,22.26459504 28.43315181,22.16575899 28.35069036,21.75345183 L27,15 L30,16.5 L31.5,12 L33,16.5 L36,15 L34.6493097,21.75345183 C34.5644532,22.17773436 34.733958,22.26604188 35.0225601,21.97743987 Z" id="Combined-Shape" fill="url(#linearGradient-2)"/>
+        </g>
+    </g>
+</svg>

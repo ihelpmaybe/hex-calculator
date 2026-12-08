@@ -1,0 +1,15 @@
+{
+  "name": "hex-calculator",
+  "version": "1.0.0",
+  "private": false,
+  "description": "Unofficial open-source HEX mining calculator face (hex calculator). Not affiliated with HexCalc.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "start": "powershell -NoProfile -ExecutionPolicy Bypass -File ./START.ps1",
+    "strip-ads": "node ./scripts/strip-ads.mjs",
+    "rebrand": "node ./scripts/rebrand.mjs",
+    "rpc-patch": "node ./scripts/apply-rpc-patch.mjs",
+    "smoke": "node ./scripts/smoke-perfect.mjs"
+  }
+}
