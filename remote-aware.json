@@ -1,21 +1,22 @@
 {
   "id": "hex-calculator",
   "name": "hex calculator",
-  "public": false,
+  "public": true,
   "description": "Unofficial open-source HEX mining calculator face. Custom RPC optional; not shipped with a personal node. Not affiliated with HexCalc.",
   "repo": "https://github.com/ihelpmaybe/hex-calculator",
-  "visit_slug": null,
+  "visit_slug": "hex-calculator",
   "faces": [
     {
       "name": "calculator",
-      "url": "http://127.0.0.1:8756/",
-      "kind": "loopback"
+      "url": "https://ihelpmaybe.github.io/hex-calculator/",
+      "kind": "pages"
     }
   ],
   "health_url": null,
   "notes": [
-    "Private GitHub repo. Local loopback via START.ps1.",
+    "Public GitHub repo and hub Pages face.",
     "MIT open source. Brand: hex calculator (not HexCalc).",
-    "Custom RPC: empty rpc.json + optional rpc.local.json + Custom RPC panel."
+    "Custom RPC: empty rpc.json + optional rpc.local.json + Custom RPC panel.",
+    "Local loopback via START.ps1 on :8756."
   ]
 }

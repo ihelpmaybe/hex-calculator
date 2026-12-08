@@ -17,7 +17,7 @@ if (html.includes("/hex-calculator/")) {
   process.exit(0);
 }
 
-const card = `<article class="hub-slot video-slot"><div class="hub-card video-frame"><a class="hub-card-main" href="https://ihelpmaybe.github.io/hex-calculator/" rel="noopener"><span class="hub-card-head"><span class="hub-card-name">hex calculator</span></span><span class="hub-card-desc">Unofficial open-source HEX mining calculator — custom RPC, not affiliated with HexCalc</span></a><a class="hub-card-credit" href="https://hexcalc.net/" rel="noopener" target="_blank">Inspired by hexcalc.net (independent face)</a><p class="hub-card-links"><a class="hub-opt hub-opt--live" href="https://ihelpmaybe.github.io/hex-calculator/" rel="noopener">Live</a><a class="hub-opt hub-opt--github" href="https://github.com/ihelpmaybe/ihelpmaybe.github.io/tree/main/hex-calculator" rel="noopener">GitHub</a></p></div></article>`;
+const card = `<article class="hub-slot video-slot"><div class="hub-card video-frame"><a class="hub-card-main" href="https://ihelpmaybe.github.io/hex-calculator/" rel="noopener"><span class="hub-card-head"><span class="hub-card-name">hex calculator</span></span><span class="hub-card-desc">Unofficial open-source HEX mining calculator — custom RPC, not affiliated with HexCalc</span></a><a class="hub-card-credit" href="https://hexcalc.net/" rel="noopener" target="_blank">Inspired by hexcalc.net (independent face)</a><p class="hub-card-links"><a class="hub-opt hub-opt--live" href="https://ihelpmaybe.github.io/hex-calculator/" rel="noopener">Live</a><a class="hub-opt hub-opt--github" href="https://github.com/ihelpmaybe/hex-calculator" rel="noopener">GitHub</a></p></div></article>`;
 
 const needle = '<div class="video-track hub-track">';
 const i = html.indexOf(needle);
