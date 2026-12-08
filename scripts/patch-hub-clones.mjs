@@ -1,50 +1,102 @@
 /**
- * Insert hex calculator card into hub Clones rail (index.html).
- * Must target #clones — first video-track is Tools (#work), not Clones.
+ * Insert hex calculator into hub Clones rail.
+ * Must patch both index.html AND Next RSC payloads (index.txt / __next.*)
+ * — React hydration replaces HTML from the flight list.
  */
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const hubIndex = join(
-  import.meta.dirname,
-  "..",
-  "..",
-  "ihelpmaybe.github.io",
-  "index.html",
-);
-let html = readFileSync(hubIndex, "utf8");
+const HUB = join(import.meta.dirname, "..", "..", "ihelpmaybe.github.io");
 
-const clonesAt = html.indexOf('id="clones"');
-if (clonesAt < 0) {
-  console.error("hub clones section not found");
-  process.exit(1);
+const ITEM_JSON =
+  '{"id":"hex-calculator","name":"hex calculator","desc":"Unofficial open-source HEX mining calculator — custom RPC, not affiliated with HexCalc","href":"https://ihelpmaybe.github.io/hex-calculator/","icon":"/hub-icons/hex-calculator.svg","credit":{"label":"Inspired by hexcalc.net (independent face)","href":"https://hexcalc.net/"},"links":[{"kind":"live","label":"Live","href":"https://ihelpmaybe.github.io/hex-calculator/"},{"kind":"github","label":"GitHub","href":"https://github.com/ihelpmaybe/hex-calculator"}]}';
+
+const RSC_NEEDLE =
+  '"id":"clones","eyebrow":"Open clones","heading":"Clones","lede":"Featured boards on public data — Browse for every clone.","items":[';
+
+const CARD_HTML = `<article class="hub-slot video-slot"><div class="hub-card video-frame"><a class="hub-card-main" href="https://ihelpmaybe.github.io/hex-calculator/" rel="noopener"><span class="hub-card-head"><img class="hub-card-icon" src="/hub-icons/hex-calculator.svg" alt="" width="28" height="28"/><span class="hub-card-name">hex calculator</span></span><span class="hub-card-desc">Unofficial open-source HEX mining calculator — custom RPC, not affiliated with HexCalc</span></a><a class="hub-card-credit" href="https://hexcalc.net/" rel="noopener" target="_blank">Inspired by hexcalc.net (independent face)</a><p class="hub-card-links"><a class="hub-opt hub-opt--live" href="https://ihelpmaybe.github.io/hex-calculator/" rel="noopener">Live</a><a class="hub-opt hub-opt--github" href="https://github.com/ihelpmaybe/hex-calculator" rel="noopener">GitHub</a></p></div></article>`;
+
+function patchHtml() {
+  const hubIndex = join(HUB, "index.html");
+  let html = readFileSync(hubIndex, "utf8");
+  const clonesAt = html.indexOf('id="clones"');
+  if (clonesAt < 0) throw new Error("hub clones section not found");
+  if (html.slice(clonesAt).includes('hub-card-name">hex calculator')) {
+    console.log("hub html: already in #clones");
+    return;
+  }
+  const needle = '<div class="video-track hub-track">';
+  const i = html.indexOf(needle, clonesAt);
+  if (i < 0) throw new Error("hub clones rail not found under #clones");
+  html = html.slice(0, i + needle.length) + CARD_HTML + html.slice(i + needle.length);
+  if (!html.includes('href="/hub-icons/hex-calculator.svg"')) {
+    html = html.replace(
+      '<link rel="preload" as="image" href="/hub-icons/bake-hex-today.svg"/>',
+      '<link rel="preload" as="image" href="/hub-icons/hex-calculator.svg"/><link rel="preload" as="image" href="/hub-icons/bake-hex-today.svg"/>',
+    );
+  }
+  writeFileSync(hubIndex, html);
+  console.log("hub html: inserted into #clones");
 }
 
-const alreadyInClones = html
-  .slice(clonesAt)
-  .includes('hub-card-name">hex calculator');
-if (alreadyInClones) {
-  console.log("hub clones: hex-calculator already present");
-  process.exit(0);
+function patchRsc(name) {
+  const p = join(HUB, name);
+  if (!existsSync(p)) {
+    console.log(`hub rsc skip missing: ${name}`);
+    return;
+  }
+  let t = readFileSync(p, "utf8");
+  if (t.includes('"id":"hex-calculator"')) {
+    console.log(`hub rsc: ${name} already has hex-calculator`);
+    return;
+  }
+  if (!t.includes(RSC_NEEDLE)) {
+    console.error(`hub rsc: needle missing in ${name}`);
+    process.exit(1);
+  }
+  t = t.replace(RSC_NEEDLE, RSC_NEEDLE + ITEM_JSON + ",");
+  writeFileSync(p, t);
+  console.log(`hub rsc: patched ${name}`);
 }
 
-const card = `<article class="hub-slot video-slot"><div class="hub-card video-frame"><a class="hub-card-main" href="https://ihelpmaybe.github.io/hex-calculator/" rel="noopener"><span class="hub-card-head"><img class="hub-card-icon" src="/hub-icons/hex-calculator.svg" alt="" width="28" height="28"/><span class="hub-card-name">hex calculator</span></span><span class="hub-card-desc">Unofficial open-source HEX mining calculator — custom RPC, not affiliated with HexCalc</span></a><a class="hub-card-credit" href="https://hexcalc.net/" rel="noopener" target="_blank">Inspired by hexcalc.net (independent face)</a><p class="hub-card-links"><a class="hub-opt hub-opt--live" href="https://ihelpmaybe.github.io/hex-calculator/" rel="noopener">Live</a><a class="hub-opt hub-opt--github" href="https://github.com/ihelpmaybe/hex-calculator" rel="noopener">GitHub</a></p></div></article>`;
-
-const needle = '<div class="video-track hub-track">';
-const i = html.indexOf(needle, clonesAt);
-if (i < 0) {
-  console.error("hub clones rail not found under #clones");
-  process.exit(1);
+function patchHubNav(rel) {
+  const p = join(HUB, rel);
+  if (!existsSync(p)) return;
+  const nav = JSON.parse(readFileSync(p, "utf8"));
+  const clones = (nav.sections || []).find((s) => s.id === "clones");
+  if (!clones || !Array.isArray(clones.tiles)) return;
+  if (clones.tiles.some((t) => t.id === "hex-calculator")) {
+    console.log(`hub-nav ${rel}: already has`);
+    return;
+  }
+  clones.tiles.unshift({
+    id: "hex-calculator",
+    visitSlug: "hex-calculator",
+    paths: ["/hex-calculator/"],
+    name: "hex calculator",
+    desc: "Unofficial open-source HEX mining calculator — custom RPC, not affiliated with HexCalc",
+    href: "https://ihelpmaybe.github.io/hex-calculator/",
+    icon: "/hub-icons/hex-calculator.svg",
+    links: [
+      {
+        kind: "live",
+        label: "Live",
+        href: "https://ihelpmaybe.github.io/hex-calculator/",
+      },
+      {
+        kind: "github",
+        label: "GitHub",
+        href: "https://github.com/ihelpmaybe/hex-calculator",
+      },
+    ],
+  });
+  writeFileSync(p, JSON.stringify(nav, null, 2) + "\n");
+  console.log(`hub-nav: prepended in ${rel}`);
 }
-html = html.slice(0, i + needle.length) + card + html.slice(i + needle.length);
 
-// Preload icon like sibling clone faces
-if (!html.includes('href="/hub-icons/hex-calculator.svg"')) {
-  html = html.replace(
-    '<link rel="preload" as="image" href="/hub-icons/bake-hex-today.svg"/>',
-    '<link rel="preload" as="image" href="/hub-icons/hex-calculator.svg"/><link rel="preload" as="image" href="/hub-icons/bake-hex-today.svg"/>',
-  );
+patchHtml();
+for (const f of ["index.txt", "__next._full.txt", "__next.__PAGE__.txt"]) {
+  patchRsc(f);
 }
-
-writeFileSync(hubIndex, html);
-console.log("hub clones: inserted hex calculator card into #clones");
+patchHubNav("hub-nav.json");
+patchHubNav(join("kit", "hub-nav.json"));
