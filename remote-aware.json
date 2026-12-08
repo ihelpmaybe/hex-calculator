@@ -1,31 +1,21 @@
 {
   "id": "hex-calculator",
   "name": "hex calculator",
-  "public": true,
+  "public": false,
   "description": "Unofficial open-source HEX mining calculator face. Custom RPC optional; not shipped with a personal node. Not affiliated with HexCalc.",
-  "repo": "https://github.com/ihelpmaybe/ihelpmaybe.github.io",
-  "visit_slug": "hex-calculator",
+  "repo": "https://github.com/ihelpmaybe/hex-calculator",
+  "visit_slug": null,
   "faces": [
     {
       "name": "calculator",
-      "url": "https://ihelpmaybe.github.io/hex-calculator/",
-      "kind": "pages"
-    },
-    {
-      "name": "contracts",
-      "url": "https://ihelpmaybe.github.io/hex-calculator/contracts/",
-      "kind": "pages"
-    },
-    {
-      "name": "stats",
-      "url": "https://ihelpmaybe.github.io/hex-calculator/stats/",
-      "kind": "pages"
+      "url": "http://127.0.0.1:8756/",
+      "kind": "loopback"
     }
   ],
   "health_url": null,
   "notes": [
+    "Private GitHub repo. Local loopback via START.ps1.",
     "MIT open source. Brand: hex calculator (not HexCalc).",
-    "Custom RPC: empty rpc.json + optional rpc.local.json + Custom RPC panel.",
-    "Price-board link toggles GeckoTerminal ↔ Dex Screener in-browser only."
+    "Custom RPC: empty rpc.json + optional rpc.local.json + Custom RPC panel."
   ]
 }
