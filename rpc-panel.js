@@ -38,7 +38,7 @@ function mount() {
 
   const style = document.createElement("style");
   style.textContent = `
-    .rpc-panel{position:fixed;right:14px;bottom:14px;z-index:9999;max-width:min(420px,92vw);
+    .rpc-panel{position:fixed;right:14px;bottom:4.5rem;z-index:9999;max-width:min(420px,92vw);
       background:var(--panel,#181d1e);border:1px solid var(--line,#4a514e);color:var(--ink,#f1ede3);
       font:12px/1.4 "Courier New",monospace;box-shadow:0 8px 28px #0008}
     .rpc-panel>summary{cursor:pointer;padding:10px 12px;letter-spacing:.5px;text-transform:uppercase;list-style:none}

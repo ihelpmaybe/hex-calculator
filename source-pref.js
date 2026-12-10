@@ -32,41 +32,55 @@ function writePref(id) {
   }
 }
 
+const mo = new MutationObserver(() => apply());
+
+function observe() {
+  if (!document.documentElement) return;
+  mo.observe(document.documentElement, { childList: true, subtree: true });
+}
+
 function apply() {
-  const pref = readPref();
-  const opt = OPTIONS[pref];
-  const links = document.querySelectorAll(".status-dot a");
-  for (const a of links) {
-    const text = (a.textContent || "").trim();
-    const href = a.getAttribute("href") || "";
-    const isPriceBoard =
-      text === "GeckoTerminal" ||
-      text === "Dex Screener" ||
-      /geckoterminal\.com/i.test(href) ||
-      /dexscreener\.com/i.test(href);
-    if (!isPriceBoard) continue;
-    a.textContent = opt.label;
-    a.href = opt.href;
-    a.title = "Click to switch price-board link (GeckoTerminal ↔ Dex Screener)";
-    a.dataset.sourcePref = pref;
-    if (!a.dataset.sourcePrefBound) {
-      a.dataset.sourcePrefBound = "1";
-      a.addEventListener("click", (ev) => {
-        // Keep middle-click / modified click as open-in-new-tab of current target
-        if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button === 1) return;
-        ev.preventDefault();
-        const next = readPref() === "gecko" ? "dexscreener" : "gecko";
-        writePref(next);
-        apply();
-      });
+  // Disconnect while mutating — otherwise text/href writes retrigger this
+  // observer forever and freeze the page (footer never paints).
+  mo.disconnect();
+  try {
+    const pref = readPref();
+    const opt = OPTIONS[pref];
+    const links = document.querySelectorAll(".status-dot a");
+    for (const a of links) {
+      const text = (a.textContent || "").trim();
+      const href = a.getAttribute("href") || "";
+      const isPriceBoard =
+        text === "GeckoTerminal" ||
+        text === "Dex Screener" ||
+        /geckoterminal\.com/i.test(href) ||
+        /dexscreener\.com/i.test(href) ||
+        a.dataset.sourcePrefBound === "1";
+      if (!isPriceBoard) continue;
+      if (a.textContent !== opt.label) a.textContent = opt.label;
+      if (a.getAttribute("href") !== opt.href) a.href = opt.href;
+      if (a.getAttribute("title") !== "Click to switch price-board link (GeckoTerminal ↔ Dex Screener)") {
+        a.title = "Click to switch price-board link (GeckoTerminal ↔ Dex Screener)";
+      }
+      if (a.dataset.sourcePref !== pref) a.dataset.sourcePref = pref;
+      if (!a.dataset.sourcePrefBound) {
+        a.dataset.sourcePrefBound = "1";
+        a.addEventListener("click", (ev) => {
+          // Keep middle-click / modified click as open-in-new-tab of current target
+          if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button === 1) return;
+          ev.preventDefault();
+          const next = readPref() === "gecko" ? "dexscreener" : "gecko";
+          writePref(next);
+          apply();
+        });
+      }
     }
+  } finally {
+    observe();
   }
 }
 
-const mo = new MutationObserver(() => apply());
-if (document.documentElement) {
-  mo.observe(document.documentElement, { childList: true, subtree: true });
-}
+observe();
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", apply);
 } else {

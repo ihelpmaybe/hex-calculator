@@ -99,3 +99,13 @@ aside.promo,
     display: none;
   }
 }
+
+/* Keep shared footer tight under app content (avoid 100vh empty strip) */
+#root {
+  min-height: 0;
+}
+
+/* Clear fixed Custom RPC chip so the shared footer stays readable */
+#ihmb-footer {
+  margin-bottom: 3.25rem;
+}
