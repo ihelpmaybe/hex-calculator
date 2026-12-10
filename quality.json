@@ -1,0 +1,6 @@
+{
+  "grade": "platinum",
+  "note": "verify-check.ps1 -Id hex-calculator exit 0; public Pages + universal footer; leftovers none",
+  "updated": "2026-12-10",
+  "check": "project-progress/platinum/checks/hex-calculator.json"
+}

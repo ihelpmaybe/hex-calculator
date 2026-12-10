@@ -2,11 +2,18 @@
 
 Unofficial **open-source** HEX mining calculator face. Everyday name: **hex calculator**.
 
+**Live:** https://ihelpmaybe.github.io/hex-calculator/  
+**Hub:** clones rail on https://ihelpmaybe.github.io/
+
 Not affiliated with HexCalc / hexcalc.net. Not financial advice.
 
 **License:** MIT — see `LICENSE`.
 
-## Run
+## Teach
+
+Course + slides + speech: [`teach/COURSE.md`](./teach/COURSE.md).
+
+## Run (local)
 
 ```powershell
 cd hex-calculator
